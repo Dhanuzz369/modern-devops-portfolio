@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3D Perspective styles for CometCard */
+.perspective-distant {
+  perspective: 1000px;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes flipIn {
+  0% {
+    opacity: 0;
+    transform: rotateX(-90deg) scale(0.8);
+  }
+  50% {
+    opacity: 0.5;
+    transform: rotateX(-45deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+.glow-text {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 20px rgba(6, 182, 212, 0.8), 0 0 40px rgba(6, 182, 212, 0.6), 0 0 60px rgba(6, 182, 212, 0.4);
+  }
+  to {
+    text-shadow: 0 0 30px rgba(6, 182, 212, 1), 0 0 50px rgba(6, 182, 212, 0.8), 0 0 70px rgba(6, 182, 212, 0.6);
+  }
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background: #000;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .text-shadow-sm {
+    text-shadow: 0 0 20px rgba(226, 232, 240, 0.3);
+  }
+}
+
+/* Dark theme scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #667eea, #764ba2);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #5a67d8, #6b46c1);
+}
+
+canvas {
+  display: block;
+}
+
+.loading-screen {
+  transition: opacity 0.5s ease-out;
+}
+
+/* Hero section styles */
+.hero {
+  background: radial-gradient(ellipse at top, #1e1e2e 0%, #000 70%);
+}
+
+/* Grain overlay */
+.bg-noise {
+  background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="4" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+}
+
+/* Floating orbs animations */
+@keyframes float-orb {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(100px, -100px) scale(1.1);
+  }
+  66% {
+    transform: translate(-50px, 100px) scale(0.9);
+  }
+}
+
+@keyframes float-orb-delayed {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-80px, 120px) scale(1.2);
+  }
+  66% {
+    transform: translate(60px, -80px) scale(0.8);
+  }
+}
+
+@keyframes float-orb-delayed-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(120px, 80px) scale(0.9);
+  }
+  66% {
+    transform: translate(-100px, -60px) scale(1.1);
+  }
+}
+
+.animate-float-orb {
+  animation: float-orb 20s infinite ease-in-out;
+}
+
+.animate-float-orb-delayed {
+  animation: float-orb-delayed 20s infinite ease-in-out;
+  animation-delay: -7s;
+}
+
+.animate-float-orb-delayed-2 {
+  animation: float-orb-delayed-2 20s infinite ease-in-out;
+  animation-delay: -14s;
+}
+
+/* Gradient text animation */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Terminal animations */
+@keyframes terminal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-terminal-appear {
+  animation: terminal-appear 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(500px);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 3s linear infinite;
+}
+
+/* Cursor animations */
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 1);
+  }
+}
+
+.animate-blink {
+  animation: blink 1s infinite, cursor-glow 2s ease-in-out infinite;
+}
+
+/* Fade in animations */
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-delayed {
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-delayed {
+  animation: fade-in-delayed 1s ease-out 1.8s forwards;
+}
+
+/* Scroll indicator */
+@keyframes scroll {
+  0%, 100% {
+    top: 8px;
+    opacity: 1;
+  }
+  50% {
+    top: 28px;
+    opacity: 0.3;
+  }
+}
+
+.animate-scroll {
+  animation: scroll 2s infinite;
+}
+
+/* Enhanced button animations */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Tech badge hover effects */
+.tech-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.tech-badge:hover::before {
+  left: 100%;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .terminal-window {
+    margin: 0 1rem;
+  }
+  
+  .terminal-header {
+    padding: 0.8rem 1rem;
+  }
+  
+  .terminal-title {
+    font-size: 0.7rem;
+  }
+  
+  .terminal-body {
+    padding: 1rem 1.2rem;
+  }
+  
+  .terminal-content {
+    font-size: 0.85rem;
+  }
+  
+  .tech-stack {
+    gap: 0.7rem;
+  }
+  
+  .tech-badge {
+    padding: 0.6rem 1.3rem;
+    font-size: 0.85rem;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .btn {
+    padding: 1rem 2rem;
+  }
+}
+
+/* Skill card enhanced hover effects */
+.skill-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.4), transparent);
+  transition: left 0.6s ease;
+  z-index: 1;
+}
+
+.skill-item:hover::before {
+  left: 100%;
+}
+
+.skill-item::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #667eea);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.3s ease;
+}
+
+.skill-item:hover::after {
+  opacity: 0.6;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: blur(10px) brightness(1);
+  }
+  50% {
+    filter: blur(15px) brightness(1.2);
+  }
+}
+/* Spline canvas enhancements */
+.hero canvas {
+  filter: contrast(1.1) brightness(1.1) saturate(1.2);
+}
+
+/* Enhanced text readability over Spline background */
+.hero-content {
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title {
+  filter: drop-shadow(0 4px 20px rgba(139, 92, 246, 0.5));
+}
+
+.hero-subtitle {
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
+}
+
+/* Spline loading animation */
+.spline-loading {
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+  animation: splineLoad 2s ease-in-out infinite;
+}
+
+@keyframes splineLoad {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
