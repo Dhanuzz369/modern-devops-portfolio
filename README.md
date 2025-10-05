@@ -1,4 +1,4 @@
-# 🚀 Modern DevOps Portfolio
+🚀 Modern DevOps Portfolio
 
 A stunning, interactive portfolio website built with React, TypeScript, and cutting-edge animations. Features immersive 3D effects, smooth scroll animations, and a modern glassmorphism design.
 
@@ -184,6 +184,15 @@ npm run build
 # Deploy dist/ folder to gh-pages branch
 ```
 
+## Screenshots
+<img width="1326" height="691" alt="Screenshot 2025-10-05 at 6 25 39 PM (2)" src="https://github.com/user-attachments/assets/afe84272-bf01-4b35-acf2-f94eedd487fc" />
+<img width="1326" height="691" alt="Sc<img width="1407" height="734" alt="Screenshot 2025-10-05 at 6 26 03 PM (2)" src="https://github.com/user-attachments/assets/4a9428ba-3049-46ab-8c85-c18b73b92054" />
+<img width="1408" height="739" alt="Screenshot 2025-10-05 at 6 26 12 PM (2)" src="https://github.com/user-attachments/assets/5f17b98a-eaf2-4a5f-85c6-fbf7fcbcd5d3" />
+<img width="1425" height="738" alt="Screenshot 2025-10-05 at 6 26 20 PM (2)" src="https://github.com/user-attachments/assets/849070f4-89ae-40ae-b037-d1aeb8bf806a" />
+<img width="1386" height="736" alt="Screenshot 2025-10-05 at 6 26 29 PM (2)" src="https://github.com/user-attachments/assets/371759fc-007d-4e99-a023-f0507bf6f738" />
+<img width="1409" height="716" alt="Screenshot 2025-10-05 at 6 26 42 PM (2)" src="https://github.com/user-attachments/assets/68de8014-3ae9-433a-baeb-87ac626d9a10" />
+
+
 ## 🛠️ Tech Stack
 
 | Category | Technologies |
@@ -222,11 +231,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Tailwind CSS** - For rapid UI development
 - **Lucide** - For beautiful icons
 
-## 📞 Contact
-
-- **LinkedIn**: [Your LinkedIn](https://linkedin.com/in/yourprofile)
-- **GitHub**: [Your GitHub](https://github.com/yourusername)
-- **Email**: your.email@domain.com
 
 ---
 
